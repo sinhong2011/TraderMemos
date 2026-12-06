@@ -5,6 +5,7 @@ import {
   dayDetail,
   dayKeyInTz,
   monthGrid,
+  openTradesByDay,
   tradesOnDay,
   weekDetail,
   weekSummaries,
@@ -322,5 +323,26 @@ describe("weekDetail", () => {
     expect(detail.winRate).toBeNull();
     expect(detail.profitFactor).toBeNull();
     expect(detail.deposits).toBe(0);
+  });
+});
+
+describe("openTradesByDay", () => {
+  const trades = [
+    { id: "a", status: "open", opened_at: "2026-12-01T15:00:00Z" },
+    { id: "b", status: "open", opened_at: "2026-12-01T19:30:00Z" },
+    { id: "c", status: "closed", opened_at: "2026-12-01T15:00:00Z" },
+    // 02:00 UTC on the 3rd is still the 2nd in New York.
+    { id: "d", status: "open", opened_at: "2026-12-03T02:00:00Z" },
+  ];
+
+  it("groups only open trades by entry day in the given timezone", () => {
+    const map = openTradesByDay(trades, "America/New_York");
+    expect(map.get("2026-12-01")?.map((t) => t.id)).toEqual(["a", "b"]);
+    expect(map.get("2026-12-02")?.map((t) => t.id)).toEqual(["d"]);
+    expect(map.size).toBe(2);
+  });
+
+  it("returns an empty map when nothing is open", () => {
+    expect(openTradesByDay([trades[2]], "America/New_York").size).toBe(0);
   });
 });

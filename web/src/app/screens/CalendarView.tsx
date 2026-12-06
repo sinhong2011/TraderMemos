@@ -19,6 +19,8 @@ import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/Hove
 import {
   heatInk,
   heroPnlClass,
+  OPEN_INK,
+  openBgTint,
   pnlBgTint,
   pnlColor,
   TINTED_LABEL_SUBTLE,
@@ -32,6 +34,7 @@ import {
   dayDetail,
   dayKeyInTz,
   monthGrid,
+  openTradesByDay,
   tradeDayKey,
   weekDetail,
   weekSummaries,
@@ -180,6 +183,21 @@ export function CalendarView({
     }
     return map;
   }, [monthTrades, tradeDateBasis, marketTz]);
+
+  // Still-open trades, marked blue on the day they were entered.
+  const monthOpenByDay = useMemo(
+    () => openTradesByDay(monthTrades, marketTz),
+    [monthTrades, marketTz],
+  );
+  const yearOpenByDay = useMemo(
+    () => openTradesByDay(yearTradeList, marketTz),
+    [yearTradeList, marketTz],
+  );
+  const monthPrefix = `${year}-${String(month).padStart(2, "0")}-`;
+  const monthOpenCount = [...monthOpenByDay].reduce(
+    (n, [day, list]) => (day.startsWith(monthPrefix) ? n + list.length : n),
+    0,
+  );
 
   const yearTradesByDay = useMemo(() => {
     const map = new Map<string, Trade[]>();
@@ -441,6 +459,19 @@ export function CalendarView({
             </div>
           ) : null}
 
+          {mode === "month" && monthOpenCount > 0 ? (
+            <div className="flex shrink-0 items-center gap-1.5 px-3 pb-2 text-[12px] text-muted-foreground sm:px-4">
+              <span
+                aria-hidden
+                className="size-2.5 rounded-[3px]"
+                style={{ background: openBgTint(4) }}
+              />
+              <span className="tabular-nums">
+                {monthOpenCount} still open, shown on entry day · not in P&L
+              </span>
+            </div>
+          ) : null}
+
           <div
             key={`${mode}-${modeAnimKey.current}`}
             className={cn(
@@ -457,6 +488,7 @@ export function CalendarView({
                 tradesByMonth={yearTradesByMonth}
                 dayRecords={yearDayRecords}
                 tradesByDay={yearTradesByDay}
+                openByDay={yearOpenByDay}
                 loading={yearDailyLoading}
                 error={yearDailyError}
                 currency={displayCurrency}
@@ -473,7 +505,7 @@ export function CalendarView({
               />
             ) : dailyError ? (
               <p className="p-4 text-xs text-destructive">Failed to load daily P&L.</p>
-            ) : !hasAnyPnl ? (
+            ) : !hasAnyPnl && monthOpenCount === 0 ? (
               <div className="flex flex-1 items-center justify-center p-3 md:p-4">
                 <EmptyState
                   title="No trades this month"
@@ -526,12 +558,28 @@ export function CalendarView({
                           }
                           const dayNum = Number(cell.date.slice(8, 10));
                           const hasPnl = cell.pnl != null;
+                          const openCount = monthOpenByDay.get(cell.date)?.length ?? 0;
+                          const openOnly = !hasPnl && openCount > 0;
                           const rec = records[cell.date];
                           const winRate = dayWinRate(rec);
                           const isSelected = selectedDay === cell.date;
                           const isToday = cell.date === today;
                           const dayBody = (
                             <>
+                              {hasPnl && openCount > 0 ? (
+                                <span
+                                  className="absolute top-1 left-1 inline-flex items-center gap-0.5 text-2xs font-semibold tabular-nums md:top-1.5 md:left-2"
+                                  style={{ color: OPEN_INK }}
+                                  title={`${openCount} still open`}
+                                >
+                                  <span
+                                    aria-hidden
+                                    className="size-1.5 rounded-full"
+                                    style={{ background: "currentColor" }}
+                                  />
+                                  {openCount}
+                                </span>
+                              ) : null}
                               <span
                                 className={cn(
                                   "self-end text-[11px] font-medium tabular-nums",
@@ -583,6 +631,18 @@ export function CalendarView({
                                     </span>
                                   )}
                                 </span>
+                              ) : openOnly ? (
+                                <span className="flex min-h-0 w-full min-w-0 flex-1 flex-col items-center justify-center">
+                                  <span
+                                    className={cn(
+                                      "max-w-full truncate text-2xs font-semibold tabular-nums",
+                                      "@min-[3rem]/day:text-[11px] @min-[5rem]/day:text-[13px]",
+                                    )}
+                                    style={{ color: OPEN_INK }}
+                                  >
+                                    {openCount} open
+                                  </span>
+                                </span>
                               ) : null}
                             </>
                           );
@@ -594,16 +654,22 @@ export function CalendarView({
                             // room a day actually has. Padding stays viewport-driven — sizing the
                             // container from its own query would feed back into the query.
                             "@container/day",
-                            hasPnl ? "cursor-pointer" : "cursor-default",
+                            hasPnl || openOnly ? "cursor-pointer" : "cursor-default",
                             isSelected && "ring-1 ring-primary ring-inset",
                             WEEKEND_DOW.has(di) && "hidden md:flex",
                           );
                           const dayStyle = {
-                            background: hasPnl ? pnlBgTint(cell.pnl!) : "var(--sidebar)",
+                            background: hasPnl
+                              ? pnlBgTint(cell.pnl!)
+                              : openOnly
+                                ? openBgTint(openCount)
+                                : "var(--sidebar)",
                           };
                           const dayAria = hasPnl
                             ? `${cell.date} ${fmtSignedMoney(money(cell.pnl!), displayCurrency, intlLocale())}`
-                            : cell.date;
+                            : openOnly
+                              ? `${cell.date} ${openCount} open`
+                              : cell.date;
 
                           if (!hasPnl) {
                             return (
@@ -615,6 +681,11 @@ export function CalendarView({
                                 aria-current={isToday ? "date" : undefined}
                                 className={dayClass}
                                 style={dayStyle}
+                                onClick={
+                                  openOnly
+                                    ? () => onSelectDay(isSelected ? null : cell.date)
+                                    : undefined
+                                }
                               >
                                 {dayBody}
                               </Button>

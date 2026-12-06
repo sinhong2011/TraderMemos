@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 
 import { intlLocale } from "@/lib/locale";
 import { CalendarDayHoverCard } from "./CalendarDayHoverCard";
-import { pnlBgTint, pnlColor } from "./theme-tokens";
+import { openBgTint, pnlBgTint, pnlColor } from "./theme-tokens";
 import { useMoneyFormatters } from "@/lib/useMoneyFormatters";
 
 function shortMonth(year: number, month: number, locale: string): string {
@@ -22,9 +22,12 @@ function YearDayCell({
   currency,
   fxRate,
   trades,
+  openCount = 0,
 }: {
   date: string;
   pnl: number | null;
+  /** Still-open trades entered this day; tints the cell blue when no P&L. */
+  openCount?: number;
   record?: DayRecord;
   currency: string;
   fxRate: number;
@@ -39,11 +42,19 @@ function YearDayCell({
     background:
       pnl != null
         ? pnlBgTint(pnl, { minOpacity: 0.1, maxOpacity: 0.55, scale: 450 })
-        : "var(--sidebar)",
+        : openCount > 0
+          ? openBgTint(openCount)
+          : "var(--sidebar)",
   } as const;
 
   if (pnl == null) {
-    return <div className={cellClass} style={cellStyle} />;
+    return (
+      <div
+        className={cellClass}
+        style={cellStyle}
+        title={openCount > 0 ? `${date}: ${openCount} open` : undefined}
+      />
+    );
   }
 
   return (
@@ -66,12 +77,14 @@ function YearMonthCard({
   dailyPnl,
   dayRecords,
   tradesByDay,
+  openByDay,
   tradeCount,
   currency,
   fxRate,
   onSelect,
   index,
 }: {
+  openByDay?: Map<string, Trade[]>;
   year: number;
   month: number;
   dailyPnl: Record<string, number>;
@@ -164,6 +177,7 @@ function YearMonthCard({
                 currency={currency}
                 fxRate={fxRate}
                 trades={tradesByDay?.get(cell.date)}
+                openCount={openByDay?.get(cell.date)?.length ?? 0}
               />
             );
           }),
@@ -196,6 +210,8 @@ export interface CalendarYearViewProps {
   dayRecords?: Record<string, DayRecord>;
   /** Day trades for hover-card rows, keyed by "YYYY-MM-DD". */
   tradesByDay?: Map<string, Trade[]>;
+  /** Still-open trades keyed by entry day "YYYY-MM-DD". */
+  openByDay?: Map<string, Trade[]>;
   loading?: boolean;
   error?: boolean;
   currency: string;
@@ -209,6 +225,7 @@ export function CalendarYearView({
   tradesByMonth = {},
   dayRecords = {},
   tradesByDay,
+  openByDay,
   loading,
   error,
   currency,
@@ -240,6 +257,7 @@ export function CalendarYearView({
                 dailyPnl={dailyPnl}
                 dayRecords={dayRecords}
                 tradesByDay={tradesByDay}
+                openByDay={openByDay}
                 tradeCount={tradesByMonth[key] ?? 0}
                 currency={currency}
                 fxRate={fxRate}
