@@ -5,6 +5,13 @@ All notable changes to TraderMemos are documented in this file.
 Release versioning is managed by [release-please](https://github.com/googleapis/release-please).
 See [docs/release.md](docs/release.md) for the release workflow.
 
+## [0.18.0](https://github.com/sinhong2011/TraderMemos/compare/v0.17.0...v0.18.0) (2026-12-07)
+
+
+### Features
+
+* **web:** show open trades on the calendar ([#379](https://github.com/sinhong2011/TraderMemos/issues/379)) ([25d433b](https://github.com/sinhong2011/TraderMemos/commit/25d433b37f9c0b068c87cde22b5fa94ac28998b7))
+
 ## [0.17.0](https://github.com/sinhong2011/TraderMemos/compare/v0.16.1...v0.17.0) (2026-11-24)
 
 
