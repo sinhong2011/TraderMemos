@@ -70,6 +70,26 @@ export function tradeDayKey(
   return dayKeyInTz(trade.closed_at, timeZone);
 }
 
+/**
+ * Still-open trades grouped by the day they were opened, keyed "YYYY-MM-DD".
+ * Open trades have no close day and no realized P&L, so the calendar marks
+ * them on their entry day regardless of the active date basis.
+ */
+export function openTradesByDay<T extends { status: string; opened_at: string }>(
+  trades: readonly T[],
+  timeZone?: string,
+): Map<string, T[]> {
+  const map = new Map<string, T[]>();
+  for (const t of trades) {
+    if (t.status !== "open") continue;
+    const key = dayKeyInTz(t.opened_at, timeZone);
+    const list = map.get(key);
+    if (list) list.push(t);
+    else map.set(key, [t]);
+  }
+  return map;
+}
+
 // Derives per-day win/loss counts from closed trades, keyed "YYYY-MM-DD".
 export function buildDayRecords(
   trades: { opened_at: string; closed_at: string | null; net_pnl: number | null }[],

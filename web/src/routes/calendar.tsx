@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { CalendarView, type CalendarMode } from "@/app/screens/CalendarView";
 import { TradeDetailSheet } from "@/components/TradeDetailSheet";
-import { buildDayRecords, tradeDayKey, tradesOnDay } from "@/lib/calendar";
+import { buildDayRecords, openTradesByDay, tradeDayKey, tradesOnDay } from "@/lib/calendar";
 import { accountBaseCurrency, useDisplayPrefs } from "@/lib/displayPrefs";
 import { normalizeFilterDate, useFilterParams, useFilters } from "@/lib/filters";
 import { useAccounts } from "@/lib/hooks/useAccounts";
@@ -93,7 +93,14 @@ function CalendarPage() {
   const scopeTradesQ = mode === "year" ? yearTradesQ : monthTradesQ;
   const dayTrades = useMemo(() => {
     if (!selectedDay) return [];
-    return tradesOnDay(scopeTradesQ.data ?? [], selectedDay, tradeDateBasis, tz);
+    const all = scopeTradesQ.data ?? [];
+    const onDay = tradesOnDay(all, selectedDay, tradeDateBasis, tz);
+    // Still-open trades sit on their entry day (blue cells) under either basis.
+    const seen = new Set(onDay.map((t) => t.id));
+    const stillOpen = (openTradesByDay(all, tz).get(selectedDay) ?? []).filter(
+      (t) => !seen.has(t.id),
+    );
+    return [...onDay, ...stillOpen];
   }, [selectedDay, scopeTradesQ.data, tradeDateBasis, tz]);
 
   const accounts = accountsQ.data ?? [];

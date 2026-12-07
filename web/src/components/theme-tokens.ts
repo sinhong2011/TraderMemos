@@ -40,6 +40,22 @@ export function pnlBgTint(
 export const TINTED_LABEL = "text-foreground/90 dark:text-foreground/85";
 export const TINTED_LABEL_SUBTLE = "text-foreground/80 dark:text-foreground/75";
 
+/** Calendar wash for days that hold still-open trades (no P&L yet). */
+const OPEN_WASH = "var(--info)";
+
+/**
+ * Blue cell wash for open trades, stepped by how many were opened that day
+ * (1 -> 14%, 5+ -> 42%). Open trades have no realized P&L to scale by.
+ */
+export function openBgTint(count: number): string {
+  if (count <= 0) return "transparent";
+  const pct = Math.round(Math.min(0.42, 0.07 + count * 0.07) * 100);
+  return `color-mix(in srgb, ${OPEN_WASH} ${pct}%, transparent)`;
+}
+
+/** Ink for text sitting on an `openBgTint` wash. */
+export const OPEN_INK = "var(--info-foreground)";
+
 /** P&L ink for text sitting on a `pnlBgTint` wash (calendar cells). */
 export function heatInk(pnl: number): string {
   return pnl >= 0 ? "var(--heat-profit)" : "var(--heat-loss)";
