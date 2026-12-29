@@ -2364,3 +2364,31 @@ msgstr "由 xAI 的伺服器呼叫 TraderMemos，因此此網址必須能從互�
 #: src/components/system-map/EvidenceTimeline.tsx:256
 #~ msgid "What you saw"
 #~ msgstr "你看到的"
+
+#: src/components/TradeCrowdCard.tsx
+msgid "Crowd"
+msgstr "市場聲量"
+
+#: src/components/TradeCrowdCard.tsx
+msgid "Posts mentioning the symbol and sentiment from 0 (very bearish) to 100 (very bullish). Daily figures, delayed, days in UTC."
+msgstr "提及此代號的帖文數量，以及由 0（極度看淡）至 100（極度看好）的情緒指數。每日數據，有延遲，日期以 UTC 計。"
+
+#: src/components/TradeCrowdCard.tsx
+msgid "Day"
+msgstr "日期"
+
+#: src/components/TradeCrowdCard.tsx
+msgid "Mentions"
+msgstr "提及次數"
+
+#: src/components/TradeCrowdCard.tsx
+msgid "Sentiment"
+msgstr "情緒"
+
+#: src/components/TradeCrowdCard.tsx
+msgid "entry day"
+msgstr "入場日"
+
+#: src/components/TradeCrowdCard.tsx
+msgid "Background only, not a trading signal."
+msgstr "僅供參考，並非交易訊號。"

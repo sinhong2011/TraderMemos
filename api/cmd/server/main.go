@@ -14,6 +14,7 @@ import (
 	"github.com/tradermemos/api/internal/backup"
 	"github.com/tradermemos/api/internal/config"
 	"github.com/tradermemos/api/internal/db"
+	"github.com/tradermemos/api/internal/crowd"
 	"github.com/tradermemos/api/internal/econdata"
 	"github.com/tradermemos/api/internal/flexsync"
 	"github.com/tradermemos/api/internal/importer"
@@ -91,6 +92,10 @@ func main() {
 		}
 		logger.Info("economic calendar enabled", "provider", econProvider.Name())
 	}
+	crowdSvc := crowd.New(cfg.AssetFeedAPIKey, cfg.AssetFeedDays)
+	if crowdSvc != nil {
+		logger.Info("assetfeed crowd data enabled")
+	}
 	var ocrSvc *ocr.Service
 	defaults := ocr.VisionConfig{
 		Enabled: cfg.OCREnabled,
@@ -147,6 +152,7 @@ func main() {
 		OCRMaxBytes:       cfg.OCRMaxBytes,
 		Market:            marketSvc,
 		Econ:              econSvc,
+		Crowd:             crowdSvc,
 		OCR:               ocrSvc,
 		CoachDefaults:     coachDefaults,
 		FlexClient:        flexClient,

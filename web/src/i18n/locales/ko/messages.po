@@ -2364,3 +2364,31 @@ msgstr "xAI 서버가 TraderMemos를 호출하므로 이 URL은 인터넷에서 
 #: src/components/system-map/EvidenceTimeline.tsx:256
 #~ msgid "What you saw"
 #~ msgstr "본 것"
+
+#: src/components/TradeCrowdCard.tsx
+msgid "Crowd"
+msgstr "커뮤니티 반응"
+
+#: src/components/TradeCrowdCard.tsx
+msgid "Posts mentioning the symbol and sentiment from 0 (very bearish) to 100 (very bullish). Daily figures, delayed, days in UTC."
+msgstr "이 심볼을 언급한 게시물 수와 0(매우 약세)부터 100(매우 강세)까지의 심리 지수. 일별 수치이며 지연 제공되고, 날짜는 UTC 기준입니다."
+
+#: src/components/TradeCrowdCard.tsx
+msgid "Day"
+msgstr "날짜"
+
+#: src/components/TradeCrowdCard.tsx
+msgid "Mentions"
+msgstr "언급 수"
+
+#: src/components/TradeCrowdCard.tsx
+msgid "Sentiment"
+msgstr "심리"
+
+#: src/components/TradeCrowdCard.tsx
+msgid "entry day"
+msgstr "진입일"
+
+#: src/components/TradeCrowdCard.tsx
+msgid "Background only, not a trading signal."
+msgstr "참고 정보일 뿐 매매 신호가 아닙니다."

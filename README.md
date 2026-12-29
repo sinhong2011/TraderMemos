@@ -104,6 +104,7 @@ TraderMemos brings to performance review what **[Ghost](https://github.com/TryGh
 | 🔗&nbsp; **Sharing** | Revocable read-only performance links, share cards, and a Year Wrapped recap |
 | 🧮&nbsp; **Tools** | Position-size / FX / Kelly calculators, advanced chart, economic calendar, cash ledger |
 | 🤖&nbsp; **AI** *(optional)* | Screenshot fill extraction + trade coach via OpenAI-compatible APIs — your keys |
+| 🗣&nbsp; **Crowd card** *(optional)* | Last 7 days of post counts and sentiment for a traded stock or coin on the trade page, delayed daily data from [AssetFeed](https://assetfeed.com/market-data/api?utm_source=github&utm_medium=pr&utm_campaign=integrations&utm_content=TraderMemos) — set `ASSETFEED_API_KEY`; not a trading signal |
 | 🔌&nbsp; **API access** | Personal access tokens (`tm_pat_…`) for MCP/scripts; OpenAPI docs at `/docs` |
 | 📱&nbsp; **Mobile app** | iOS & Android companion (Expo) — offline journaling on both; widgets, Live Activities, and Siri / Action Button capture on iOS. [App Store](https://apps.apple.com/app/id6797427206) (iOS) · APK on [Releases](https://github.com/sinhong2011/TraderMemos/releases) (Android) |
 | 🌗&nbsp; **Themes** | Dark and light, built on shadcn/ui + [coss ui](https://coss.com/ui/docs) tokens |

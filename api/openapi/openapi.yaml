@@ -34,6 +34,7 @@ tags:
   - name: Setups
   - name: Notes
   - name: Routines
+  - name: Crowd
   - name: Missed trades
   - name: Trading system
   - name: Alerts
@@ -2426,6 +2427,50 @@ paths:
           description: A backup is already running
         "500":
           description: The snapshot failed (`backup_failed`); the message carries the cause
+
+  /api/v1/crowd:
+    get:
+      tags: [Crowd]
+      summary: Daily mentions and sentiment for a symbol (AssetFeed, optional)
+      operationId: getCrowd
+      parameters:
+        - name: symbol
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: instrument_type
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: >-
+            configured is false without ASSETFEED_API_KEY. days holds delayed
+            daily figures, oldest first; message explains an empty list.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  configured:
+                    type: boolean
+                  message:
+                    type: string
+                  days:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        date:
+                          type: string
+                          format: date
+                        mentions:
+                          type: integer
+                          nullable: true
+                        sentiment:
+                          type: integer
+                          nullable: true
 
 components:
   securitySchemes:

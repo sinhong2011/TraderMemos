@@ -2364,3 +2364,31 @@ msgstr "xAI のサーバーが TraderMemos を呼び出すため、この URL �
 #: src/components/system-map/EvidenceTimeline.tsx:256
 #~ msgid "What you saw"
 #~ msgstr "見たこと"
+
+#: src/components/TradeCrowdCard.tsx
+msgid "Crowd"
+msgstr "みんなの声"
+
+#: src/components/TradeCrowdCard.tsx
+msgid "Posts mentioning the symbol and sentiment from 0 (very bearish) to 100 (very bullish). Daily figures, delayed, days in UTC."
+msgstr "このシンボルに触れた投稿数と、0（非常に弱気）から100（非常に強気）までのセンチメント。日次の数値で、遅れて届きます。日付はUTCです。"
+
+#: src/components/TradeCrowdCard.tsx
+msgid "Day"
+msgstr "日付"
+
+#: src/components/TradeCrowdCard.tsx
+msgid "Mentions"
+msgstr "言及数"
+
+#: src/components/TradeCrowdCard.tsx
+msgid "Sentiment"
+msgstr "センチメント"
+
+#: src/components/TradeCrowdCard.tsx
+msgid "entry day"
+msgstr "エントリー日"
+
+#: src/components/TradeCrowdCard.tsx
+msgid "Background only, not a trading signal."
+msgstr "参考情報であり、売買シグナルではありません。"
