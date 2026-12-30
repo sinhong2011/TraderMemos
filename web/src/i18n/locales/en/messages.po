@@ -2533,3 +2533,31 @@ msgstr "xAI's servers call TraderMemos, so this URL must be reachable from the i
 #: src/app/screens/SystemView.tsx:73
 #~ msgid "Write the rules you trade by on the map, follow them trade by trade, and let the results tell you which rules to keep."
 #~ msgstr "Write the rules you trade by on the map, follow them trade by trade, and let the results tell you which rules to keep."
+
+#: src/components/TradeCrowdCard.tsx
+msgid "Crowd"
+msgstr "Crowd"
+
+#: src/components/TradeCrowdCard.tsx
+msgid "Posts mentioning the symbol and sentiment from 0 (very bearish) to 100 (very bullish). Daily figures, delayed, days in UTC."
+msgstr "Posts mentioning the symbol and sentiment from 0 (very bearish) to 100 (very bullish). Daily figures, delayed, days in UTC."
+
+#: src/components/TradeCrowdCard.tsx
+msgid "Day"
+msgstr "Day"
+
+#: src/components/TradeCrowdCard.tsx
+msgid "Mentions"
+msgstr "Mentions"
+
+#: src/components/TradeCrowdCard.tsx
+msgid "Sentiment"
+msgstr "Sentiment"
+
+#: src/components/TradeCrowdCard.tsx
+msgid "entry day"
+msgstr "entry day"
+
+#: src/components/TradeCrowdCard.tsx
+msgid "Background only, not a trading signal."
+msgstr "Background only, not a trading signal."

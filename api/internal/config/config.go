@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"strconv"
 	"strings"
 
 	"github.com/knadh/koanf/providers/confmap"
@@ -42,6 +43,10 @@ type Config struct {
 	MarketDataProvider  string
 	MarketDataAPIKey    string
 	MarketDataEnabled   bool
+	// AssetFeedAPIKey (ASSETFEED_API_KEY) turns the crowd card on; AssetFeedDays
+	// (ASSETFEED_DAYS) asks for more than 7 days if the key allows it.
+	AssetFeedAPIKey     string
+	AssetFeedDays       int
 	EconCalendarEnabled bool
 	// EconCalendarFeedURL overrides the FairEconomy (ForexFactory) feed URL.
 	// Empty = the provider default.
@@ -188,6 +193,8 @@ func Load() (Config, error) {
 		MarketDataProvider:         k.String("market_data_provider"),
 		MarketDataAPIKey:           k.String("market_data_api_key"),
 		MarketDataEnabled:          k.Bool("market_data_enabled"),
+		AssetFeedAPIKey:            os.Getenv("ASSETFEED_API_KEY"),
+		AssetFeedDays:              assetFeedDays(os.Getenv("ASSETFEED_DAYS")),
 		EconCalendarEnabled:        k.Bool("econ_calendar_enabled"),
 		EconCalendarFeedURL:        k.String("econ_calendar_feed_url"),
 		EconCalendarRefreshMin:     k.Int("econ_calendar_refresh_min"),
@@ -296,4 +303,10 @@ func (c Config) AuthSummary() string {
 		reg = "open"
 	}
 	return fmt.Sprintf("registration=%s", reg)
+}
+
+// assetFeedDays leaves anything that is not a number to the 7 day default.
+func assetFeedDays(raw string) int {
+	days, _ := strconv.Atoi(strings.TrimSpace(raw))
+	return days
 }

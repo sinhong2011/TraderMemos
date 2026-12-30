@@ -10,6 +10,7 @@ import {
 } from "react";
 import { Card } from "@/components/Card";
 import { TradeChartSection } from "@/components/charts/TradeChartSection";
+import { TradeCrowdCard } from "@/components/TradeCrowdCard";
 import {
   Collapsible,
   CollapsibleChevron,
@@ -1162,6 +1163,12 @@ export function TradeDetailView({
       <Card flush className="pt-4">
         <TradeChartSection trade={trade} />
       </Card>
+
+      <TradeCrowdCard
+        symbol={trade.symbol}
+        instrumentType={trade.instrument_type}
+        openedAt={trade.opened_at}
+      />
 
       <TradeJournalCard trade={trade} onEdit={onEdit} />
 

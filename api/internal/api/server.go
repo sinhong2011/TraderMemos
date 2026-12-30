@@ -15,6 +15,7 @@ import (
 	"github.com/tradermemos/api/internal/alerts"
 	"github.com/tradermemos/api/internal/auth"
 	"github.com/tradermemos/api/internal/backup"
+	"github.com/tradermemos/api/internal/crowd"
 	"github.com/tradermemos/api/internal/econdata"
 	"github.com/tradermemos/api/internal/flexsync"
 	"github.com/tradermemos/api/internal/marketdata"
@@ -39,6 +40,8 @@ type Deps struct {
 	OCRMaxBytes    int64
 	Market         *marketdata.Service
 	Econ           *econdata.Service
+	// Crowd is nil without an AssetFeed key.
+	Crowd          *crowd.Service
 	OCR            *ocr.Service
 	CoachDefaults  ocr.VisionConfig
 	// FlexClient talks to IBKR's Flex Web Service; nil disables manual sync.
@@ -242,6 +245,7 @@ func (s *Server) routes() {
 	s.tradingSystemRoutes(protected)
 	s.marketRoutes(protected)
 	s.economicEventRoutes(protected)
+	s.crowdRoutes(protected)
 	s.ocrRoutes(protected)
 	s.accessTokenRoutes(protected)
 	s.shareLinkRoutes(protected)
